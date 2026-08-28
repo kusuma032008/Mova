@@ -151,6 +151,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     // Fallback if profile retrieval times out but connection is technically open
+    const cachedProfile = localStorage.getItem('mova_cached_profile');
+    if (cachedProfile) {
+      const parsed = JSON.parse(cachedProfile);
+      setProfile(parsed);
+      setAnonymousId(parsed.id);
+    } else {
+      setProfile({
+        id: userId,
+        full_name: 'Traveler',
+        phone: '',
+        role: 'user',
+        preferences: {
+          routePreference: 'balanced',
+          transportMode: 'car',
+          voiceEnabled: true,
+          units: 'metric'
+        }
+      });
+      setAnonymousId(userId);
+    }
     setIsOffline(true);
     setLoading(false);
   };
